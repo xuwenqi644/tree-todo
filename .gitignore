@@ -1,0 +1,8 @@
+node_modules/
+dist/
+build/
+data/
+__pycache__/
+.claude/
+.tmp-ui-test-home/
+*.log

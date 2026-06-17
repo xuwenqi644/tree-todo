@@ -1,0 +1,59 @@
+{
+  "name": "tree-todo",
+  "version": "1.0.0",
+  "description": "树树枝繁叶茂 - Windows 桌面待办小部件",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build:portable": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.tree-todo.app",
+    "productName": "树树枝繁叶茂",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "style.css",
+      "icon-tree.png",
+      "icon-tree-256.png",
+      "icon-tree.ico",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon-tree.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "icon-tree.ico",
+      "uninstallerIcon": "icon-tree.ico",
+      "artifactName": "树树枝繁叶茂_Setup_v${version}.exe"
+    },
+    "portable": {
+      "artifactName": "树树枝繁叶茂_Portable_v${version}.exe"
+    }
+  },
+  "author": "Vicky Xu",
+  "devDependencies": {
+    "electron": "^42.4.0",
+    "electron-builder": "^26.15.3"
+  }
+}

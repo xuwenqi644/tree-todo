@@ -1,0 +1,680 @@
+/* ===== 全局样式 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* 主题色彩（由 JS 动态设置） */
+  --primary: #FF9EB1;
+  --primary-hover: #FF8AA6;
+  --primary-light: rgba(255, 158, 177, 0.2);
+  --primary-glow: rgba(255, 158, 177, 0.3);
+  --accent-glow: rgba(255, 158, 177, 0.3);
+  --titlebar-bg: rgba(255, 158, 177, 0.7);
+  --input-border: rgba(255, 158, 177, 0.3);
+  --checkbox-border: rgba(255, 158, 177, 0.5);
+  --add-btn-shadow: 0 4px 12px rgba(255, 158, 177, 0.4);
+  --scrollbar-thumb: rgba(255, 158, 177, 0.2);
+  --scrollbar-thumb-hover: rgba(255, 158, 177, 0.4);
+  --todo-hover-border: rgba(255, 158, 177, 0.15);
+  --todo-hover-shadow: 0 2px 12px rgba(255, 158, 177, 0.12);
+  --delete-hover-bg: rgba(255, 158, 177, 0.2);
+  --footer-btn-hover-bg: rgba(255, 158, 177, 0.3);
+  --danger: #FF9EB1;
+  --danger-hover: #FF8AA6;
+  --border: rgba(255, 158, 177, 0.2);
+  --border-focus: rgba(255, 158, 177, 0.5);
+  /* 背景色彩 */
+  --bg-base: rgba(255, 247, 250, 0.85);
+  --bg-white: rgba(255, 255, 255, 0.6);
+  --bg-card: rgba(255, 255, 255, 0.5);
+  --bg-hover: rgba(255, 158, 177, 0.08);
+  --bg-input: rgba(255, 255, 255, 0.6);
+  /* 文字色彩 */
+  --text-primary: #333333;
+  --text-secondary: #888888;
+  --text-muted: #aaaaaa;
+  /* 阴影 */
+  --shadow: 0 4px 24px rgba(255, 158, 177, 0.12), 0 1px 4px rgba(255, 158, 177, 0.06);
+  --shadow-card: 0 1px 6px rgba(255, 158, 177, 0.08);
+  /* 通用 */
+  --success: #4ade80;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.2s ease;
+  --glass-blur: blur(16px) saturate(1.2);
+  --font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 暗色主题适配 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-base: rgba(35, 25, 30, 0.88);
+    --bg-white: rgba(50, 38, 42, 0.7);
+    --bg-card: rgba(50, 38, 42, 0.6);
+    --bg-input: rgba(40, 30, 34, 0.7);
+    --text-primary: #f0e0e5;
+    --text-secondary: #b0a0a8;
+    --text-muted: #887880;
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(0, 0, 0, 0.15);
+    --shadow-card: 0 1px 6px rgba(0, 0, 0, 0.2);
+  }
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-family);
+  line-height: 1.5;
+  background: transparent;
+  user-select: none;
+  -webkit-app-region: no-drag;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 3px;
+  /* 窗口打开动画 */
+  animation: windowOpen 0.35s ease-out;
+}
+
+@keyframes windowOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 毛玻璃背景层 */
+body::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: var(--radius);
+  background: var(--bg-base);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  z-index: -1;
+}
+
+/* ===== 标题栏 ===== */
+#titlebar {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 12px;
+  z-index: 10;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--titlebar-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.titlebar-drag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  -webkit-app-region: drag;
+  flex: 1;
+  cursor: grab;
+}
+
+.titlebar-drag:active {
+  cursor: grabbing;
+}
+
+/* 粉色小树图标 */
+.title-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.title-icon svg {
+  display: block;
+}
+
+/* 标题文字 */
+.title-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: white;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* 待办数量标签 */
+.task-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  background: var(--primary);
+  padding: 4px 8px;
+  border-radius: 10px;
+  min-width: 22px;
+  text-align: center;
+  line-height: 1;
+}
+
+/* 窗口控制按钮 */
+.titlebar-controls {
+  display: flex;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+}
+
+.ctrl-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.close-btn:hover {
+  background: rgba(255, 80, 80, 0.6);
+  color: white;
+}
+
+.pin-btn.active {
+  color: white;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ===== 输入区域 ===== */
+#inputArea {
+  position: absolute;
+  top: 63px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  z-index: 5;
+}
+
+#todoInput {
+  flex: 1;
+  height: 44px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius);
+  background: var(--bg-input);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-primary);
+  padding: 0 14px;
+  font-size: 13px;
+  outline: none;
+  transition: var(--transition);
+  font-family: var(--font-family);
+}
+
+#todoInput:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+#todoInput::placeholder {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.add-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.add-btn:hover {
+  background: var(--primary-hover);
+  box-shadow: var(--add-btn-shadow);
+  transform: scale(1.02);
+}
+
+.add-btn:active {
+  transform: scale(0.96);
+}
+
+/* ===== 筛选标签 ===== */
+#filterTabs {
+  position: absolute;
+  top: 115px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 0;
+  height: 44px;
+  background: transparent;
+  z-index: 5;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-tab {
+  flex: 1;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-family);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 0;
+  position: relative;
+}
+
+.filter-tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.filter-tab.active {
+  color: var(--primary);
+  font-weight: 500;
+  border-bottom-color: var(--primary);
+}
+
+/* ===== 待办列表 ===== */
+#todoList {
+  position: absolute;
+  top: 167px;
+  left: 9px;
+  right: 2px;
+  bottom: 50px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 8px;
+  z-index: 1;
+}
+
+/* 自定义滚动条 */
+#todoList::-webkit-scrollbar {
+  width: 4px;
+}
+
+#todoList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#todoList::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+#todoList::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
+.empty-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+
+.empty-state p {
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+}
+
+.empty-sub {
+  font-size: 11px !important;
+  opacity: 0.6;
+  color: var(--text-muted) !important;
+}
+
+/* 待办项 */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+  animation: todoSlideIn 0.3s ease-out;
+}
+
+.todo-item:last-child {
+  margin-bottom: 0;
+}
+
+.todo-item:hover {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: var(--todo-hover-border);
+  box-shadow: var(--todo-hover-shadow);
+}
+
+@keyframes todoSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes todoSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+    max-height: 60px;
+    margin-bottom: 12px;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+    max-height: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+.todo-item.removing {
+  animation: todoSlideOut 0.3s ease-in forwards;
+  pointer-events: none;
+}
+
+/* 复选框 - 20x20px 圆形 */
+.todo-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--checkbox-border);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  position: relative;
+}
+
+.todo-checkbox:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.todo-checkbox.checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.todo-checkbox.checked::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  border: 2px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+  position: absolute;
+}
+
+/* 待办文本 */
+.todo-text {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-primary);
+  word-break: break-word;
+  line-height: 1.5;
+  cursor: default;
+}
+
+.todo-text.completed {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+/* 删除按钮 - 默认隐藏，hover 时显示 */
+.todo-delete {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.todo-item:hover .todo-delete {
+  opacity: 1;
+}
+
+.todo-delete:hover {
+  background: var(--delete-hover-bg);
+  color: var(--danger-hover);
+}
+
+/* 编辑输入框 */
+.edit-input {
+  flex: 1;
+  height: 28px;
+  border: 1.5px solid var(--primary);
+  border-radius: 6px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  padding: 0 8px;
+  font-size: 13px;
+  outline: none;
+  font-family: var(--font-family);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* ===== 底部操作栏 ===== */
+#footer {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  right: 12px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 5;
+}
+
+.footer-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-family);
+}
+
+.footer-btn:hover {
+  background: var(--footer-btn-hover-bg);
+  color: var(--primary-hover);
+}
+
+.footer-hint {
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* ===== 已完成视图：日期分组标题 ===== */
+.date-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 4px 6px 4px;
+  margin-bottom: 4px;
+}
+
+.date-header:first-child {
+  padding-top: 4px;
+}
+
+.date-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.date-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--primary-light);
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+/* 归档提示 */
+.archive-tip {
+  display: flex;
+  align-items: center;
+  padding: 12px 4px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: var(--transition);
+  border-top: 1px solid var(--border);
+}
+
+.archive-tip:hover {
+  color: var(--primary);
+}
+
+/* ===== 右键菜单 ===== */
+.context-menu {
+  position: fixed;
+  z-index: 9999;
+  background: var(--bg-white);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  padding: 6px;
+  min-width: 140px;
+  animation: menuFadeIn 0.15s ease-out;
+}
+
+@keyframes menuFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.context-menu-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 6px 10px 2px 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.context-menu-item {
+  font-size: 12px;
+  color: var(--text-primary);
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.context-menu-item:hover {
+  background: var(--bg-hover);
+  color: var(--primary);
+}
+
+.context-menu-item.danger:hover {
+  background: rgba(255, 92, 108, 0.15);
+  color: #e74c5e;
+}
+
+.context-menu-sep {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 8px;
+}

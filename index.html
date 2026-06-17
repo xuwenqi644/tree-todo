@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>树树枝繁叶茂</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 标题栏（可拖拽） -->
+  <div id="titlebar">
+    <div class="titlebar-drag">
+      <span class="title-icon">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+          <path d="M16 4L20.5 11.5H17.5L22.5 19H9.5L14.5 11.5H11.5L16 4Z" fill="#FF9EB1"/>
+          <rect x="13.5" y="19" width="5" height="5" rx="2" fill="#FFB8C8"/>
+        </svg>
+      </span>
+      <span class="title-text">树树枝繁叶茂</span>
+      <span class="task-count" id="taskCount">0</span>
+    </div>
+    <div class="titlebar-controls">
+      <button class="ctrl-btn pin-btn" id="pinBtn" title="置顶切换">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="17" x2="12" y2="22"/>
+          <path d="M5 17h14v-1.5a3.5 3.5 0 0 0-2.8-3.44V8.5a1 1 0 0 0-.7-.96l-2.5-.75V3.5h-2v3.29l-2.5.75a1 1 0 0 0-.7.96v3.56A3.5 3.5 0 0 0 5 15.5V17z"/>
+        </svg>
+      </button>
+      <button class="ctrl-btn min-btn" id="minBtn" title="最小化">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+      <button class="ctrl-btn close-btn" id="closeBtn" title="隐藏到托盘">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 输入区域 -->
+  <div id="inputArea">
+    <input type="text" id="todoInput" placeholder="添加新的待办事项..." autofocus>
+    <button id="addBtn" class="add-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 筛选标签 -->
+  <div id="filterTabs">
+    <button class="filter-tab active" data-filter="all">全部</button>
+    <button class="filter-tab" data-filter="active">进行中</button>
+    <button class="filter-tab" data-filter="completed">已完成</button>
+  </div>
+
+  <!-- 待办列表 -->
+  <div id="todoList">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">✨</div>
+      <p>还没有待办事项</p>
+      <p class="empty-sub">添加一个新任务开始吧</p>
+    </div>
+  </div>
+
+  <!-- 底部操作栏 -->
+  <div id="footer">
+    <span class="footer-hint">Vicky Xu © 2026</span>
+    <button class="footer-btn" id="clearCompleted" title="清除已完成">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+      </svg>
+      清除已完成
+    </button>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
